@@ -1,0 +1,73 @@
+<div class="webrtc-container">
+
+  <!-- REMOTE VIDEOS (RIGHT SIDE FIXED PANEL) -->
+  <div #remoteVideosContainer class="remote-videos"></div>
+<canvas #recordCanvas width="1280" height="720" style="display:none;"></canvas>
+  <!-- Screen Share (FULL LEFT AREA WHEN ON) -->
+  <video
+    #screenVideo
+    autoplay
+    playsinline
+    class="screen-video"
+    [class.screen-active]="screenOn()"
+    [hidden]="!screenOn()">
+  </video>
+
+ 
+  <video
+    #cameraVideo
+    autoplay
+    muted
+    playsinline
+    class="camera-video"
+    [class.small-camera]="screenOn()"
+    [hidden]="!cameraOn()">
+  </video>
+
+  
+  <div class="controls">
+    <button (click)="startCamera()">📷 Start Camera</button>
+    <button (click)="stopCamera()">❌ Stop Camera</button>
+    <button (click)="shareScreen()">🖥 Share Screen</button>
+    <button (click)="stopScreenShare()">🛑 Stop Screen</button>
+    <button (click)="startRecording()">Start Recording</button>
+    <button (click)="stopRecording()">Stop Recording</button>
+    <button (click)="Settings()">⚙ Show Devices</button>
+  </div>
+
+ 
+  <div *ngIf="devices().length > 0" class="settings-box">
+    <h3>🎛 Device Settings</h3>
+
+    <label>Camera:</label>
+    <select (change)="switchCamera($any($event.target).value)">
+      <option value="">-- Choose Camera --</option>
+      @for (d of devices(); track d.deviceId; let i = $index) {
+        <option *ngIf="d.kind === 'videoinput'" [value]="d.deviceId">
+          {{ d.label || 'Camera ' + (i + 1) }}
+        </option>
+      }
+    </select>
+
+    <label>Microphone:</label>
+    <select (change)="selectedMic.set($any($event.target).value)">
+      <option value="">-- Choose Mic --</option>
+      @for (d of devices(); track d.deviceId; let i = $index) {
+        <option *ngIf="d.kind === 'audioinput'" [value]="d.deviceId">
+          {{ d.label || 'Mic ' + (i + 1) }}
+        </option>
+      }
+    </select>
+
+    <label>Speaker:</label>
+    <select (change)="selectedSpeaker.set($any($event.target).value)">
+      <option value="">-- Choose Speaker --</option>
+      @for (d of devices(); track d.deviceId; let i = $index) {
+        <option *ngIf="d.kind === 'audiooutput'" [value]="d.deviceId">
+          {{ d.label || 'Speaker ' + (i + 1) }}
+        </option>
+      }
+    </select>
+  </div>
+
+</div>

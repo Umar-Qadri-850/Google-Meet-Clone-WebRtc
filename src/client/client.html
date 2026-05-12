@@ -1,0 +1,59 @@
+<div class="container">
+  <h1>Angular 20 — WebRTC P2P (Socket signaling)</h1>
+
+  <div class="videos">
+    <div class="video-box">
+      <h3>Your camera</h3>
+      <video #localVideo autoplay playsinline class="video local"></video>
+    </div>
+
+    <div class="video-box">
+      <h3>Remote</h3>
+      <video #remoteVideo autoplay playsinline class="video remote"></video>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button (click)="prepareLocalMedia()">📷 Start Camera</button>
+    <button (click)="callAll()">Call</button>
+    <button (click)="hangUp()">❌ Stop Camera</button>
+    <button (click)="shareScreen()">🖥 Share Screen</button>
+    <button (click)="stopScreenShare()">🛑 Stop Screen</button>
+    <button (click)="Settings()">⚙ Show Devices</button>
+  </div>
+
+  <!-- Device settings
+  @if (devices().length > 0) {
+    <div class="settings-box">
+      <h3>🎛 Device Settings</h3> -->
+
+      <!-- Camera selection
+      <label for="cameraSelect">Camera:</label>
+      <select id="cameraSelect" [value]="selectedCamera()" (change)="switchCamera($any($event.target).value)">
+        @for (let d of devices()) {
+          @if (d.kind === 'videoinput') {
+            <option [value]="d.deviceId">
+              {{ d.label || 'Camera ' + d.deviceId }}
+            </option>
+          }
+        }
+      </select> -->
+
+      <!-- Microphone selection -->
+      <!-- <label for="micSelect">Microphone:</label>
+      <select id="micSelect" [value]="selectedMic()" (change)="switchMic($any($event.target).value)">
+        @for (let d of devices()) {
+          @if (d.kind === 'audioinput') {
+            <option [value]="d.deviceId">
+              {{ d.label || 'Mic ' + d.deviceId }}
+            </option>
+          }
+        }
+      </select>
+    </div>
+  } -->
+
+  <div class="status">
+    <strong>Status:</strong> {{ status() }}
+  </div>
+</div>
